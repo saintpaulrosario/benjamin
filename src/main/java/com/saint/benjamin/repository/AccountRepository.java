@@ -1,7 +1,6 @@
 package com.saint.benjamin.repository;
 
 import com.saint.benjamin.entity.Account;
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 

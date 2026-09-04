@@ -1,10 +1,13 @@
 package com.saint.benjamin.web.controller;
 
+
 import com.saint.benjamin.entity.Account;
 import com.saint.benjamin.model.TokenInput;
 import com.saint.benjamin.service.AccountService;
 import com.saint.benjamin.service.TokenService;
 import com.saint.benjamin.web.request.AuthenticateRequest;
+import com.saint.benjamin.web.response.ApiResult;
+import com.saint.benjamin.web.response.TokenResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +29,7 @@ public class AuthenticationController {
     private final TokenService tokenService;
 
     @PostMapping
-    public ResponseEntity authenticate(@RequestBody @Valid AuthenticateRequest request){
+    public ResponseEntity<ApiResult<TokenResponse>> authenticate(@RequestBody @Valid AuthenticateRequest request){
         Authentication authentication = new UsernamePasswordAuthenticationToken(request.getPrincipal(),request.getSecret());
         authentication = accountService.authenticate(authentication);
         Account account = (Account) authentication.getDetails();
@@ -38,7 +41,19 @@ public class AuthenticationController {
                 .subject("com.saint.kris")
                 .claims(claims)
                 .build();
-        tokenService.generateAccessToken(input);
-        return null;
+        String accessToken = tokenService.generateAccessToken(input);
+        String refreshToken = tokenService.generateRefreshToken(input);
+
+
+        TokenResponse payload = TokenResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build();
+
+        ApiResult<TokenResponse> apiResult = ApiResult.<TokenResponse>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
     }
 }

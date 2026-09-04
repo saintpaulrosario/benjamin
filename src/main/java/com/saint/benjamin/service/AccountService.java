@@ -4,7 +4,7 @@ import com.saint.benjamin.entity.Account;
 import com.saint.benjamin.repository.AccountRepository;
 import com.saint.benjamin.web.model.Principal;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.AccountStatusUserDetailsChecker;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -13,16 +13,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.authentication.*;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsPasswordService;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-
-import java.util.UUID;
 
 
 @Service
@@ -44,6 +34,7 @@ public class AccountService implements UserDetailsService, AuthenticationManager
         Account account = Account.builder()
                 .email(email.getText())
                 .phone(phone.getText())
+                .enabled(true)
                 .secret(password)
                 .build();
 
@@ -66,7 +57,7 @@ public class AccountService implements UserDetailsService, AuthenticationManager
 
         var authResult = new UsernamePasswordAuthenticationToken(account.getSku(), null, account.getAuthorities());
         authResult.setDetails(account);
-        authResult.setAuthenticated(true);
+        //authResult.setAuthenticated(true);
         return authResult;
     }
 

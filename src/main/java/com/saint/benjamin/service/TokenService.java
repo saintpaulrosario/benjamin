@@ -1,12 +1,14 @@
 package com.saint.benjamin.service;
 
+
 import com.saint.benjamin.model.TokenInput;
 import com.saint.benjamin.util.KeyLoader;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Serializer;
-import org.springframework.stereotype.Service;
-
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.Nullable;
+import org.springframework.security.core.token.Token;
+import org.springframework.stereotype.Service;
 
 import java.security.PrivateKey;
 import java.security.PublicKey;
@@ -16,7 +18,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class TokenService {
+public class TokenService implements org.springframework.security.core.token.TokenService {
     private final Serializer serializer;
 
     private static final long ACCESS_TOKEN_EXPIRY_MS = 60 * 60 * 10000; // 1 hour
@@ -127,5 +129,15 @@ public class TokenService {
         } catch (JwtException e) {
             throw new IllegalArgumentException("JWT validation failed", e);
         }
+    }
+
+    @Override
+    public Token allocateToken(String extendedInformation) {
+        return null;
+    }
+
+    @Override
+    public @Nullable Token verifyToken(String key) {
+        return null;
     }
 }
