@@ -4,12 +4,13 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.util.Map;
+import java.util.UUID;
 
 @Data
 @Builder
 public class TokenInput {
-    private String subject;
+    private UUID subject;
     private String issuer;
-    private Map<String,Object> claims;
-    private String type;
+    private Map<TokenClaims,Object> claims;
+    private TokenTypes type;
 }

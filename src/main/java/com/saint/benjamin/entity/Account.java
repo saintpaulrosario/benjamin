@@ -48,6 +48,9 @@ public class Account implements UserDetails {
     @Column(name = "phone", unique = false)
     private String phone;
 
+    @Column(name = "principal", unique = true)
+    private String principal;
+
     // ✅ database defaults for booleans
     @Column(name = "account_expired", nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
     private boolean accountExpired;

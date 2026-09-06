@@ -2,18 +2,24 @@ package com.saint.benjamin.web.controller;
 
 
 import com.saint.benjamin.entity.Account;
+import com.saint.benjamin.model.AuthSources;
+import com.saint.benjamin.model.TokenClaims;
+import com.saint.benjamin.model.TokenInput;
+import com.saint.benjamin.model.TokenTypes;
 import com.saint.benjamin.service.AccountService;
+import com.saint.benjamin.service.TokenService;
 import com.saint.benjamin.web.request.AccountRequest;
 import com.saint.benjamin.web.response.AccountResponse;
+import com.saint.benjamin.web.response.TokenResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 @RequestMapping("account")
@@ -21,11 +27,40 @@ import org.springframework.web.bind.annotation.RestController;
 public class AccountController {
     private final AccountService service;
     private final ModelMapper mapper;
+    private final TokenService tokenService;
+
+    @GetMapping
+    public String test(){
+        return "hello world";
+    }
 
     @PostMapping
-    public ResponseEntity<AccountResponse> add(@RequestBody @Valid AccountRequest request){
-        Account account = service.add(request.getEmail(),request.getEmail(),request.getSecret());
-        AccountResponse response = mapper.map(account, AccountResponse.class);
+    public ResponseEntity<TokenResponse> create(@RequestBody AccountRequest request, @RequestParam(name = "source",required = false) AuthSources source){
+        Account account = service.add(request.getEmail(),request.getPhone(),request.getSecret());
+
+        Map<TokenClaims,Object> claims = new HashMap<>();
+        claims.put(TokenClaims.EMAIL,account.getEmail());
+        claims.put(TokenClaims.EMAIL_VERIFIED,account.isEmailVerified());
+        claims.put(TokenClaims.SKU,account.getSku());
+        claims.put(TokenClaims.ACCOUNT_EXPIRED,account.isAccountExpired());
+        claims.put(TokenClaims.PHONE,account.getPhone());
+        TokenInput input = TokenInput.builder()
+                .subject(account.getSku())
+                .type(TokenTypes.ID_TOKEN)
+                .claims(claims)
+                .issuer("Kris LLC")
+                .build();
+        String accessToken = tokenService.generateAccessToken(input);
+        String refreshToken = tokenService.generateRefreshToken(input);
+       String idToken = tokenService.generateIdToken(input);
+
+        TokenResponse response = TokenResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .identityToken(idToken)
+                .build();
+
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
 }

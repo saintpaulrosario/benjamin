@@ -37,9 +37,9 @@ public class AuthenticationController {
         Map<String,Object> claims = new HashMap<>();
         claims.put("email",account.getEmail());
         TokenInput input = TokenInput.builder()
-                .issuer("com.saint.benjamin")
-                .subject("com.saint.kris")
-                .claims(claims)
+                //.issuer("com.saint.benjamin")
+                //.subject("com.saint.kris")
+                //.claims(claims)
                 .build();
         String accessToken = tokenService.generateAccessToken(input);
         String refreshToken = tokenService.generateRefreshToken(input);

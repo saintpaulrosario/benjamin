@@ -4,9 +4,10 @@ import com.saint.benjamin.web.model.Principal;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 import lombok.Data;
+import lombok.RequiredArgsConstructor;
 
 @Data
-@Builder
+@RequiredArgsConstructor
 public class AccountRequest {
     @NotBlank(message = "email is required")
     private Principal email;

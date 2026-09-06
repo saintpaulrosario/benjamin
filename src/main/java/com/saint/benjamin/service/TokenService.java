@@ -44,11 +44,11 @@ public class TokenService implements org.springframework.security.core.token.Tok
         return Jwts.builder()
                 .json(serializer)
                 .id(UUID.randomUUID().toString())
-                .subject(input.getSubject())
+                //.subject(input.getSubject())
                 .issuer(input.getIssuer())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusMillis(expiryMillis)))
-                .claims(input.getClaims())
+                //.claims(input.getClaims())
                 .claim("type", input.getType())
                 .signWith(privateKey, SignatureAlgorithm.RS256)
                 .compact();

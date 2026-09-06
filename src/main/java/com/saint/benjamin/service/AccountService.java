@@ -25,21 +25,29 @@ public class AccountService implements UserDetailsService, AuthenticationManager
 
 
     public Account add(Principal email, Principal phone, String secret) {
-        boolean exist = repository.existsByEmail(email.getText());
-        if(exist){
-            throw new RuntimeException("account already exist");
+        try {
+            boolean exist = repository.existsByEmail(email.getText());
+            if (exist) {
+                throw new RuntimeException("account already exist");
+            }
+
+            String password = passwordEncoder.encode(secret);
+            Account account = Account.builder()
+                    .email(email.getText())
+                    .phone(phone.getText())
+                    .enabled(true)
+                    .secret(password)
+                    .accountLocked(false)
+                    .credentialsExpired(false)
+                    .emailVerified(false)
+                    .phoneVerified(false)
+                    .build();
+
+            account = repository.save(account);
+            return account;
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
         }
-
-        String password = passwordEncoder.encode(secret);
-        Account account = Account.builder()
-                .email(email.getText())
-                .phone(phone.getText())
-                .enabled(true)
-                .secret(password)
-                .build();
-
-        account = repository.save(account);
-        return account;
     }
 
     @Override
