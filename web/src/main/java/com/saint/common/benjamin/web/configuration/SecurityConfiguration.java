@@ -28,6 +28,7 @@ public class SecurityConfiguration {
         return new AccountStatusUserDetailsChecker();
     }
 
+    // for whitelisting and blacklisting
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
