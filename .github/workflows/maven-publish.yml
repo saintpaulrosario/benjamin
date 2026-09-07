@@ -4,8 +4,13 @@
 name: Maven Package
 
 on:
-  release:
-    types: [created]
+  push:
+    branches:
+      - main
+
+#on:
+#  release:
+#    types: [created]
 
 jobs:
   build:
