@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.saint</groupId>
         <artifactId>benjamin</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.2-SNAPSHOT</version>
     </parent>
     <artifactId>benjamin-web</artifactId>
     <name>benjamin-web</name>
@@ -46,15 +46,21 @@
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-config</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-config</artifactId>
+            <version>7.1.1</version>
+            <scope>compile</scope>
+        </dependency>
+
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-flyway</artifactId>-->
+<!--            <version>4.1.1</version>-->
+<!--            <scope>compile</scope>-->
+<!--        </dependency>-->
     </dependencies>
 
-    <distributionManagement>
-        <repository>
-            <id>github</id>
-            <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/saintpaulrosario/benjamin-web</url>
-        </repository>
-    </distributionManagement>
 
     <build>
         <plugins>

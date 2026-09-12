@@ -61,13 +61,6 @@
 <!--        </dependency>-->
     </dependencies>
 
-    <distributionManagement>
-        <repository>
-            <id>github</id>
-            <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/saintpaulrosario/benjamin-web</url>
-        </repository>
-    </distributionManagement>
 
     <build>
         <plugins>

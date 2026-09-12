@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <artifactId>benjamin</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>benjamin</name>
     <packaging>pom</packaging>
     <description>benjamin</description>
@@ -30,7 +30,7 @@
         <java.version>17</java.version>
         <spring-cloud.version>2025.1.2</spring-cloud.version>
         <saint-common.version>0.0.9-SNAPSHOT</saint-common.version>
-        <revision>0.0.1-SNAPSHOT</revision>
+        <revision>0.0.2-SNAPSHOT</revision>
     </properties>
 
     <modules>
@@ -49,7 +49,7 @@
             <dependency>
                 <groupId>com.saint</groupId>
                 <artifactId>benjamin-common</artifactId>
-                <version>0.0.1-SNAPSHOT</version>
+                <version>0.0.2-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>com.saint.common</groupId>
