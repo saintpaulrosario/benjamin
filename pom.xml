@@ -6,7 +6,6 @@
         <groupId>com.saint</groupId>
         <artifactId>common-main</artifactId>
         <version>0.0.9-SNAPSHOT</version>
-        <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <artifactId>benjamin</artifactId>
     <version>${revision}</version>
