@@ -39,6 +39,11 @@
             <version>${saint-common.version}</version>
         </dependency>
         <dependency>
+            <groupId>com.saint.common</groupId>
+            <artifactId>web-main</artifactId>
+            <version>0.0.8-SNAPSHOT</version>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
