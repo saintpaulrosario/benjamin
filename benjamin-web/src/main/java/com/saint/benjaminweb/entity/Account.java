@@ -45,7 +45,7 @@ public class Account implements UserDetails {
     @Column(nullable = false, unique = true, name = "email")
     private String email;
 
-    @Column(name = "phone", unique = false)
+    @Column(name = "phone",nullable = true)
     private String phone;
 
     @Column(name = "principal", unique = true)

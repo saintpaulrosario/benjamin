@@ -13,6 +13,8 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 
 
 @Service
@@ -32,9 +34,10 @@ public class AccountService implements UserDetailsService, AuthenticationManager
             }
 
             String password = passwordEncoder.encode(secret);
+             String phoneText = ObjectUtils.isEmpty(phone)? null:phone.getText();
             Account account = Account.builder()
                     .email(email.getText())
-                    .phone(phone.getText())
+                    .phone(phoneText)
                     .enabled(true)
                     .secret(password)
                     .accountLocked(false)
@@ -58,10 +61,10 @@ public class AccountService implements UserDetailsService, AuthenticationManager
             throw new BadCredentialsException("Bad credentials");
         }
         accountStatusUserDetailsChecker.check(account);
-        if(!account.isEmailVerified()){
-            throw new RuntimeException("account not verified");
-           // throw new AccountNotVerifiedException("Account is verified");
-        }
+//        if(!account.isEmailVerified()){
+//            throw new RuntimeException("account not verified");
+//           // throw new AccountNotVerifiedException("Account is verified");
+//        }
 
         var authResult = new UsernamePasswordAuthenticationToken(account.getSku(), null, account.getAuthorities());
         authResult.setDetails(account);

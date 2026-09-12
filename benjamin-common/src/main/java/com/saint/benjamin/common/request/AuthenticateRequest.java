@@ -1,4 +1,4 @@
-package com.saint.benjamin.web.request;
+package com.saint.benjamin.common.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

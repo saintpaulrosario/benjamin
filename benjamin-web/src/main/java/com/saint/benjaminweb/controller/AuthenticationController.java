@@ -1,8 +1,8 @@
 package com.saint.benjaminweb.controller;
 
+import com.saint.benjamin.common.request.AuthenticateRequest;
 import com.saint.benjamin.common.token.TokenInput;
 import com.saint.benjamin.common.token.TokenResponse;
-import com.saint.benjamin.web.request.AuthenticateRequest;
 import com.saint.benjaminweb.entity.Account;
 import com.saint.benjaminweb.service.AccountService;
 import com.saint.benjaminweb.service.TokenService;

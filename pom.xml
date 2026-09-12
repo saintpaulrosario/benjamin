@@ -30,7 +30,7 @@
         <java.version>17</java.version>
         <spring-cloud.version>2025.1.2</spring-cloud.version>
         <saint-common.version>0.0.9-SNAPSHOT</saint-common.version>
-        <revision>0.0.1-SNAPSHOT</revision>
+        <revision>0.0.2-SNAPSHOT</revision>
     </properties>
 
     <modules>
