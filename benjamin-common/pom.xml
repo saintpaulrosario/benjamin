@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.saint</groupId>
-        <artifactId>common</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <artifactId>benjamin</artifactId>
+        <version>${revision}</version>
     </parent>
     <artifactId>benjamin-common</artifactId>
     <packaging>jar</packaging>
@@ -26,15 +26,9 @@
     </scm>
     <properties>
         <java.version>21</java.version>
-        <saint-common.version>0.0.8-SNAPSHOT</saint-common.version>
     </properties>
 
     <dependencies>
-        <dependency>
-            <groupId>com.saint.common</groupId>
-            <artifactId>common-web</artifactId>
-            <version>${saint-common.version}</version>
-        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
@@ -58,10 +52,18 @@
             <version>5.0.3</version>
             <scope>compile</scope>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
+            <artifactId>spring-boot-starter-validation</artifactId>
+            <version>4.1.1</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.saint.common</groupId>
+            <artifactId>web-main</artifactId>
+            <version>${saint-common.version}</version>
         </dependency>
     </dependencies>
 
