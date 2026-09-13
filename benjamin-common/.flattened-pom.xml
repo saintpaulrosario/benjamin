@@ -63,7 +63,6 @@
         <dependency>
             <groupId>com.saint.common</groupId>
             <artifactId>web-main</artifactId>
-            <version>${saint-common.version}</version>
         </dependency>
     </dependencies>
 
