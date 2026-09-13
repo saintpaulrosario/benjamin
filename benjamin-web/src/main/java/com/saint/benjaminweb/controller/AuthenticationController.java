@@ -5,7 +5,7 @@ import com.saint.benjamin.common.token.TokenInput;
 import com.saint.benjamin.common.token.TokenResponse;
 import com.saint.benjaminweb.entity.Account;
 import com.saint.benjaminweb.service.AccountService;
-import com.saint.benjaminweb.service.TokenService;
+import com.saint.benjaminweb.service.JwtTokenService;
 import com.saint.common.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +25,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthenticationController {
     private final AccountService accountService;
-    private final TokenService tokenService;
+    private final JwtTokenService jwtTokenService;
 
     @PostMapping
     public ResponseEntity<ApiResult<TokenResponse>> authenticate(@RequestBody @Valid AuthenticateRequest request){
@@ -40,8 +40,9 @@ public class AuthenticationController {
                 //.subject("com.saint.kris")
                 //.claims(claims)
                 .build();
-        String accessToken = tokenService.generateAccessToken(input);
-        String refreshToken = tokenService.generateRefreshToken(input);
+
+        String accessToken = jwtTokenService.generateAccessToken(input);
+        String refreshToken = jwtTokenService.generateRefreshToken(input);
 
 
         TokenResponse payload = TokenResponse.builder()

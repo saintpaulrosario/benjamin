@@ -10,7 +10,7 @@ import com.saint.benjamin.common.token.TokenResponse;
 import com.saint.benjamin.common.token.TokenTypes;
 import com.saint.benjaminweb.entity.Account;
 import com.saint.benjaminweb.service.AccountService;
-import com.saint.benjaminweb.service.TokenService;
+import com.saint.benjaminweb.service.JwtTokenService;
 import com.saint.common.web.response.ApiResult;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -28,9 +28,7 @@ import java.util.Map;
 public class AccountController {
     private final AccountService service;
     private final ModelMapper mapper;
-    private final TokenService tokenService;
-    private final AccountClient accountClient;
-
+    private final JwtTokenService jwtTokenService;
 
     @PostMapping
     public ResponseEntity<ApiResult<TokenResponse>> create(@RequestBody AccountRequest request,
@@ -39,43 +37,39 @@ public class AccountController {
         AccountRequest accountRequest = new AccountRequest();
         accountRequest.setEmail(request.getEmail());
         accountRequest.setSecret(request.getSecret());
-        ResponseEntity<ApiResult<TokenResponse>> clientResponse =  accountClient.create(accountRequest,source);
 
-        if(HttpStatusCode.valueOf(201).equals(clientResponse.getStatusCode())){
-            String identityToken = clientResponse.getBody().getPayload().getIdentityToken();
-            String principal = null;
-            Account account = service.add(request.getEmail(),request.getPhone(),request.getSecret());
+        Account account = service.add(request.getEmail(),request.getPhone(),request.getSecret());
 
 
-            Map<TokenClaims,Object> claims = new HashMap<>();
-            claims.put(TokenClaims.EMAIL,account.getEmail());
-            claims.put(TokenClaims.EMAIL_VERIFIED,account.isEmailVerified());
-            claims.put(TokenClaims.SKU,account.getSku());
-            claims.put(TokenClaims.ACCOUNT_EXPIRED,account.isAccountExpired());
-            claims.put(TokenClaims.PHONE,account.getPhone());
-            TokenInput input = TokenInput.builder()
-                    .subject(account.getSku())
-                    .type(TokenTypes.ID_TOKEN)
-                    .claims(claims)
-                    .issuer("Kris LLC")
-                    .build();
+        Map<TokenClaims,Object> claims = new HashMap<>();
+        claims.put(TokenClaims.EMAIL,account.getEmail());
+        claims.put(TokenClaims.EMAIL_VERIFIED,account.isEmailVerified());
+        claims.put(TokenClaims.SKU,account.getSku());
+        claims.put(TokenClaims.ACCOUNT_EXPIRED,account.isAccountExpired());
+        claims.put(TokenClaims.PHONE,account.getPhone());
+        TokenInput input = TokenInput.builder()
+                .subject(account.getSku())
+                .type(TokenTypes.ID_TOKEN)
+                .claims(claims)
+                .issuer("Kris LLC")
+                .build();
 
-            String accessToken = tokenService.generateAccessToken(input);
-            String refreshToken = tokenService.generateRefreshToken(input);
-            String idToken = tokenService.generateIdToken(input);
+        String accessToken = jwtTokenService.generateAccessToken(input);
+        String refreshToken = jwtTokenService.generateRefreshToken(input);
+        String idToken = jwtTokenService.generateIdToken(input);
 
-            TokenResponse response = TokenResponse.builder()
-                    .accessToken(accessToken)
-                    .refreshToken(refreshToken)
-                    .identityToken(idToken)
-                    .build();
+        TokenResponse response = TokenResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .identityToken(idToken)
+                .build();
 
-            ApiResult apiResult = ApiResult.builder()
-                    .payload(response)
-                    .build();
-            return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
-        }
-        return clientResponse;
+        ApiResult apiResult = ApiResult.builder()
+                .payload(response)
+                .build();
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+
+
     }
 
 }

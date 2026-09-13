@@ -8,6 +8,8 @@ import io.jsonwebtoken.io.Serializer;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.token.Token;
+import org.springframework.security.core.token.TokenService;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.stereotype.Service;
 
 import java.security.PrivateKey;
@@ -18,8 +20,9 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class TokenService implements org.springframework.security.core.token.TokenService {
+public class JwtTokenService implements TokenService {
     private final Serializer serializer;
+    private final JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter;
 
 //    private final RegisteredClientRepository registeredClientRepository;
 //    private final OAuth2AuthorizationService authorizationService;

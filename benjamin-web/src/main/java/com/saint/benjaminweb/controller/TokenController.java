@@ -1,6 +1,6 @@
 package com.saint.benjaminweb.controller;
 
-import com.saint.benjaminweb.service.TokenService;
+import com.saint.benjaminweb.service.JwtTokenService;
 import com.saint.common.web.response.ApiResult;
 import io.jsonwebtoken.Claims;
 import jakarta.validation.constraints.NotBlank;
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("token")
 @RequiredArgsConstructor
 public class TokenController {
-    private final TokenService tokenService;
+    private final JwtTokenService jwtTokenService;
 
     public void generate(){
 
@@ -28,7 +28,7 @@ public class TokenController {
 
     @PostMapping("parse")
     public ResponseEntity<ApiResult<Claims>> parse(@RequestBody @NotBlank(message = "token must be provided") String token){
-       Claims claims = tokenService.getClaims(token);
+       Claims claims = jwtTokenService.getClaims(token);
 
         ApiResult<Claims> apiResult = ApiResult.<Claims>builder()
                 .payload(claims)

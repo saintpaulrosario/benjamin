@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.UUID;
 
 @Entity
 @Table(name = "account", indexes = {
@@ -28,15 +27,7 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 @AllArgsConstructor
-public class Account implements UserDetails {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(nullable = false)
-    private UUID id;
-
-    @Column(nullable = false, unique = true, updatable = false, name = "sku")
-    private UUID sku;
+public class Account extends Identifier implements UserDetails {
 
     @ToString.Exclude
     @Column(unique = true, name = "secret", nullable = false)
@@ -98,10 +89,5 @@ public class Account implements UserDetails {
     @Override
     public boolean isAccountNonExpired() {
         return !this.accountExpired;
-    }
-
-    @PrePersist
-    public void prepersist(){
-        this.sku = UUID.randomUUID();
     }
 }
