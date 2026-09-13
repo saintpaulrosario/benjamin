@@ -48,7 +48,7 @@ public class Account implements UserDetails {
     @Column(name = "phone",nullable = true)
     private String phone;
 
-    @Column(name = "principal", unique = true)
+    @Column(name = "principal", unique = true,nullable = false)
     private String principal;
 
     // ✅ database defaults for booleans
