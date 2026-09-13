@@ -70,6 +70,14 @@
         </repository>
     </distributionManagement>
 
+    <repositories>
+        <repository>
+            <id>github-common</id>
+            <name>GitHub Packages - Common</name>
+            <url>https://maven.pkg.github.com/saintpaulrosario/common</url>
+        </repository>
+    </repositories>
+
     <build>
         <plugins>
             <plugin>
