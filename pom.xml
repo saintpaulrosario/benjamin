@@ -35,8 +35,10 @@
     </properties>
 
     <modules>
-        <module>benjamin-common</module>
-        <module>benjamin-web</module>
+        <module>common</module>
+        <module>authentication</module>
+       <module>authorisation</module>
+        <module>token</module>
     </modules>
 
     <dependencyManagement>
@@ -51,6 +53,37 @@
                 <groupId>com.saint.common</groupId>
                 <artifactId>security-main</artifactId>
                 <version>${saint-common.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-webmvc</artifactId>
+                <version>4.1.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-webmvc-test</artifactId>
+                <version>4.1.1</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.saint</groupId>
+                <artifactId>common</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.security</groupId>
+                <artifactId>spring-security-webauthn</artifactId>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.48</version>
+                <scope>compile</scope>
             </dependency>
 
             <dependency>

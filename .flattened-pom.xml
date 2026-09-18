@@ -28,15 +28,17 @@
         <url/>
     </scm>
     <properties>
-        <java.version>17</java.version>
+        <java.version>21</java.version>
         <spring-cloud.version>2025.1.2</spring-cloud.version>
         <saint-common.version>0.0.9-SNAPSHOT</saint-common.version>
         <revision>0.0.2-SNAPSHOT</revision>
     </properties>
 
     <modules>
-        <module>benjamin-common</module>
-        <module>benjamin-web</module>
+        <module>common</module>
+        <module>authentication</module>
+       <module>authorisation</module>
+        <module>token</module>
     </modules>
 
     <dependencyManagement>
@@ -54,6 +56,37 @@
             </dependency>
 
             <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-webmvc</artifactId>
+                <version>4.1.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-webmvc-test</artifactId>
+                <version>4.1.1</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.saint</groupId>
+                <artifactId>common</artifactId>
+                <version>0.0.2-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.security</groupId>
+                <artifactId>spring-security-webauthn</artifactId>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.48</version>
+                <scope>compile</scope>
+            </dependency>
+
+            <dependency>
                 <groupId>com.saint</groupId>
                 <artifactId>benjamin-common</artifactId>
                 <version>0.0.2-SNAPSHOT</version>
@@ -65,14 +98,14 @@
     <distributionManagement>
         <repository>
             <id>github</id>
-            <name>GitHub Packages</name>
+            <name>GitHub Packages benjamin</name>
             <url>https://maven.pkg.github.com/saintpaulrosario/benjamin</url>
         </repository>
     </distributionManagement>
 
     <repositories>
         <repository>
-            <id>common</id>
+            <id>github</id>
             <name>GitHub Packages - Common</name>
             <url>https://maven.pkg.github.com/saintpaulrosario/common</url>
         </repository>
@@ -80,11 +113,6 @@
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
