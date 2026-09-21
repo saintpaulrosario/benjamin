@@ -3,12 +3,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.saint</groupId>
-        <artifactId>authentication</artifactId>
+        <groupId>com.saint.benjamin</groupId>
+        <artifactId>authorisation</artifactId>
         <version>${revision}</version>
     </parent>
-    <artifactId>user-authentication</artifactId>
-    <name>user</name>
+    <artifactId>user-authorisation</artifactId>
+    <name>user-authorisation</name>
     <description>user</description>
     <url/>
     <licenses>
@@ -28,22 +28,22 @@
     </properties>
     <dependencies>
         <dependency>
-            <groupId>com.saint.common</groupId>
-            <artifactId>web-main</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.saint.common</groupId>
-            <artifactId>security-main</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+            <version>4.1.1</version>
         </dependency>
 
         <dependency>
-            <groupId>com.saint</groupId>
-            <artifactId>benjamin-common</artifactId>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+            <version>1.18.48</version>
         </dependency>
-
         <dependency>
-            <groupId>com.saint</groupId>
-            <artifactId>common</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+            <version>4.1.1</version>
         </dependency>
     </dependencies>
 
@@ -68,6 +68,7 @@
                                 <path>
                                     <groupId>org.projectlombok</groupId>
                                     <artifactId>lombok</artifactId>
+                                    <version>1.18.42</version>
                                 </path>
                             </annotationProcessorPaths>
                         </configuration>
@@ -83,6 +84,7 @@
                                 <path>
                                     <groupId>org.projectlombok</groupId>
                                     <artifactId>lombok</artifactId>
+                                    <version>1.18.42</version>
                                 </path>
                             </annotationProcessorPaths>
                         </configuration>

@@ -22,7 +22,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class JwtTokenService implements TokenService {
     private final Serializer serializer;
-    private final JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter;
+   // private final JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter;
 
 //    private final RegisteredClientRepository registeredClientRepository;
 //    private final OAuth2AuthorizationService authorizationService;

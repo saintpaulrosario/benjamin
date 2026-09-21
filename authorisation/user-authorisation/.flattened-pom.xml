@@ -7,9 +7,8 @@
         <artifactId>authorisation</artifactId>
         <version>0.0.2-SNAPSHOT</version>
     </parent>
-    <groupId>com.saint.benjamin.authorisation</groupId>
-    <artifactId>user</artifactId>
-    <name>user</name>
+    <artifactId>user-authorisation</artifactId>
+    <name>user-authorisation</name>
     <description>user</description>
     <url/>
     <licenses>
@@ -69,6 +68,7 @@
                                 <path>
                                     <groupId>org.projectlombok</groupId>
                                     <artifactId>lombok</artifactId>
+                                    <version>1.18.42</version>
                                 </path>
                             </annotationProcessorPaths>
                         </configuration>
@@ -84,6 +84,7 @@
                                 <path>
                                     <groupId>org.projectlombok</groupId>
                                     <artifactId>lombok</artifactId>
+                                    <version>1.18.42</version>
                                 </path>
                             </annotationProcessorPaths>
                         </configuration>

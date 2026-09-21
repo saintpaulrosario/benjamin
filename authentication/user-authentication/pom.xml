@@ -5,10 +5,10 @@
     <parent>
         <groupId>com.saint</groupId>
         <artifactId>authentication</artifactId>
-        <version>0.0.2-SNAPSHOT</version>
+        <version>${revision}</version>
     </parent>
     <artifactId>user-authentication</artifactId>
-    <name>user</name>
+    <name>user-authentication</name>
     <description>user</description>
     <url/>
     <licenses>

@@ -29,8 +29,7 @@
     </properties>
 
     <modules>
-        <module>user</module>
-        <module>api</module>
+        <module>user-authentication</module>
     </modules>
     <dependencyManagement>
         <dependencies>

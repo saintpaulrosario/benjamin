@@ -1,4 +1,4 @@
-package com.saint.benjamin.authentication.user.converter;//package com.saint.benjaminweb.converter;
+//package com.saint.benjamin.authentication.user.converter;//package com.saint.benjaminweb.converter;
 //
 //@Component
 //class JWTConverter implements Converter<Jwt, AbstractAuthenticationToken> {
