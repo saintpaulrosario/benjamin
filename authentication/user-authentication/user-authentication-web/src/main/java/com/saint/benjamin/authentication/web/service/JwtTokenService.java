@@ -1,6 +1,7 @@
 package com.saint.benjamin.authentication.web.service;
 
 import com.saint.benjamin.authentication.web.util.KeyLoader;
+import com.saint.benjamin.common.token.TokenInput;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Serializer;
 import lombok.RequiredArgsConstructor;

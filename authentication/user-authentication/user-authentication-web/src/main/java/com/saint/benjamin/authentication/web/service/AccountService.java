@@ -2,6 +2,7 @@ package com.saint.benjamin.authentication.web.service;
 
 import com.saint.benjamin.authentication.web.entity.Account;
 import com.saint.benjamin.authentication.web.repository.AccountRepository;
+import com.saint.benjamin.common.model.Principal;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,8 +14,6 @@ import org.springframework.security.core.userdetails.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
-
-import java.security.Principal;
 
 
 @Service

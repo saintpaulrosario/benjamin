@@ -1,9 +1,11 @@
 package com.saint.benjamin.authentication.web.controller;
 
-import com.nimbusds.oauth2.sdk.TokenResponse;
 import com.saint.benjamin.authentication.web.entity.Account;
 import com.saint.benjamin.authentication.web.service.AccountService;
 import com.saint.benjamin.authentication.web.service.JwtTokenService;
+import com.saint.benjamin.common.request.AuthenticateRequest;
+import com.saint.benjamin.common.token.TokenInput;
+import com.saint.benjamin.common.token.TokenResponse;
 import com.saint.common.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
